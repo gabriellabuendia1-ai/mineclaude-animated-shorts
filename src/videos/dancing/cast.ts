@@ -471,3 +471,11 @@ export const creakFx = (t: number, pts: V3[], out: Stage, size = 0.8) =>
     out.fx.push({ key: `creak${u}`, cw: 300, ch: 300, draw: (p) => fxCreak(p, u), x, y, z, w: size, h: size, rot: i * 0.6 - 0.6 });
   });
 export { FPS };
+
+// ---------------- shared with the Dancing Plague town (town.ts) ----------------
+export type { Who };
+export const castKit = {
+  /** call once per frame before placing anyone: sets the light name and finds this world's sun */
+  begin: (light: "day" | "golden", cam: CamInfo) => { LNAME = light; findSun(cam, SUN); },
+  person, blob, lidAt, hh,
+};
