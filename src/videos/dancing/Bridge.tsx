@@ -54,7 +54,10 @@ const useKit = () => {
 const RedrawAfterSetup: React.FC = () => {
   const advance = useThree((s) => s.advance);
   const f = useCurrentFrame();
+  const done = React.useRef(false); // only the canvas's first frame needs it: after that the composer exists
   useEffect(() => {
+    if (done.current) return;
+    done.current = true;
     const h = delayRender("redraw after composer setup");
     let r2 = 0;
     const r1 = requestAnimationFrame(() => { r2 = requestAnimationFrame(() => { advance(performance.now()); continueRender(h); }); });
