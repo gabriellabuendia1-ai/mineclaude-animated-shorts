@@ -1,4 +1,4 @@
-# "The Summer Strasbourg Couldn't Stop Dancing" — original script v2 (shortened draft, 2026-12-02)
+# "The Summer Strasbourg Couldn't Stop Dancing" — original script v1 (APPROVED by user, 2026-12-02)
 Format: cartoon-3d-short (~55-70 s, ~3.7 words/s), one steady narrator tone, no captions, English only.
 
 ## Facts (with confidence level)
@@ -38,14 +38,14 @@ Format: cartoon-3d-short (~55-70 s, ~3.7 words/s), one steady narrator tone, no 
 
 ## Script
 [HOOK] In 1518, one woman started dancing in the street, and within weeks, dozens, maybe hundreds of people couldn't stop either.
-[SETTING] It's July in Strasbourg, and after years of famine and disease, everyone is hungry and scared.
+[SETTING] It's a hot July in Strasbourg, a rich city with a giant cathedral. But after years of famine and disease, everyone is hungry, tired and scared.
 [ACTION 1] A woman named Frau Troffea steps outside and starts to dance. No music. No smile. She just can't stop.
 [ACTION 2] She dances until she collapses, then gets up and dances again, for days.
-[ACTION 3] Within a week, more than thirty neighbours have joined her.
+[ACTION 3] Within a week, more than thirty neighbours have joined her, spinning in the summer heat.
 [SNAP] So the city council asks the doctors what to do.
 [DEADPAN] Luckily, the doctors had a diagnosis: overheated blood.
 Unluckily, their cure was more dancing.
 [ESCALATION] The city opened its guild halls, built a wooden stage, and hired musicians to keep everyone moving. The crowd of dancers only grew.
-[EXPLANATION] Historians think it was an illness of the mind. Ever seen someone yawn, and suddenly you're yawning too? Hunger and fear make that copying far stronger. And everyone here believed Saint Vitus could curse sinners with dancing. So their bodies did exactly that.
-[CONSEQUENCE] Finally, the council changed its mind. Public music and dancing were banned. Weddings could still dance, but only to string instruments. The worst cases were sent to Saint Vitus's shrine, and by September, the dancing faded.
+[EXPLANATION] Historians think it was an illness of the mind, spreading person to person. Ever seen someone yawn, and suddenly you're yawning too? Hunger and fear make that copying far stronger. And people here believed Saint Vitus could curse sinners with endless dancing. So they saw it, believed it, and their bodies followed.
+[CONSEQUENCE] Finally, the council changed its mind. Public music and dancing were banned. Weddings could still dance, but only to string instruments. The worst cases went by wagon to Saint Vitus's shrine, and by September, the dancing faded.
 [TWIST] Five hundred years later, nobody knows exactly what caused it. But we do know one thing that didn't cure it: hiring a band.
