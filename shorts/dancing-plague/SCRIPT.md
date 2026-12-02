@@ -49,3 +49,8 @@ Unluckily, their cure was more dancing.
 [EXPLANATION] Historians think it was an illness of the mind, spreading person to person. Ever seen someone yawn, and suddenly you're yawning too? Hunger and fear make that copying far stronger. And people here believed Saint Vitus could curse sinners with endless dancing. So they saw it, believed it, and their bodies followed.
 [CONSEQUENCE] Finally, the council changed its mind. Public music and dancing were banned. Weddings could still dance, but only to string instruments. The worst cases went by wagon to Saint Vitus's shrine, and by September, the dancing faded.
 [TWIST] Five hundred years later, nobody knows exactly what caused it. But we do know one thing that didn't cure it: hiring a band.
+
+## Voice (approved 2026-12-02)
+- `voice/voice.wav`: Kokoro TTS (kokoro-onnx 0.6.1, model v1.0), voice `am_michael`, speed 1.2, en-us,
+  one line per sentence group, silence trimmed, 0.45 s pause between lines. 24 kHz mono, 90.6 s.
+- Longer than the skill's 55-70 s target by the user's choice (clarity over pace).
