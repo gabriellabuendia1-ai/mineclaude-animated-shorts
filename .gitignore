@@ -1,0 +1,11 @@
+# installed packages (re-created by `npm install`)
+node_modules/
+# renders, stills and QA output
+out/
+# Remotion / Chromium temp bundles (each ~size of public/)
+remotion-tmp/
+backup/
+# Python caches (audio scripts cache synth results in _cache/)
+__pycache__/
+_cache/
+.DS_Store
