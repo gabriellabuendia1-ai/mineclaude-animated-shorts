@@ -11,7 +11,9 @@ const [prefix, frames, scale = "0.5"] = process.argv.slice(2);
 // Browser used to draw the frames: $BROWSER_EXECUTABLE if set, else the Linux cloud Chromium, else Windows Chrome.
 const browserExecutable = process.env.BROWSER_EXECUTABLE
   || (fs.existsSync("/opt/pw-browsers/chromium") ? "/opt/pw-browsers/chromium" : "C:/Program Files/Google/Chrome/Application/chrome.exe");
-const chromiumOptions = { gl: "angle" };
+// 3D drawing mode: $REMOTION_GL if set; otherwise "swangle" (software, no GPU needed) on Linux cloud machines and
+// "angle" (uses the graphics card) on Windows/Mac, as the bridge short was made.
+const chromiumOptions = { gl: process.env.REMOTION_GL || (process.platform === "linux" ? "swangle" : "angle") };
 const serveUrl = await bundle({ entryPoint: path.resolve(process.env.BRIDGE_ENTRY || "src/index.ts"), publicDir: path.resolve("public") });
 const composition = await selectComposition({ serveUrl, id: "BridgeShort", browserExecutable, chromiumOptions });
 const onBrowserLog = (l) => { if (l.type === "error" || l.type === "warning") console.log(`[${l.type}]`, l.text.slice(0, 300)); };
