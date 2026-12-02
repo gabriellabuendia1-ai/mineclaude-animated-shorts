@@ -1,4 +1,4 @@
-# "The Summer Strasbourg Couldn't Stop Dancing" — script v4 (shortened to fit 55-70 s, draft for approval)
+# "The Summer Strasbourg Couldn't Stop Dancing" — script v4 (shortened to fit 55-70 s, APPROVED by user 2026-12-02)
 Same documented facts and sources as SCRIPT.md (v1). One narration line per row below; the voice tool reads them.
 
 ## Lines
