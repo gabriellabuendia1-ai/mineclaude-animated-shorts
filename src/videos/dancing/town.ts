@@ -9,6 +9,7 @@ import { LIGHTS, LOOK } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, Place, FxPlace, CamInfo, castKit, Who } from "./cast";
+import { CUE } from "./cues";
 import { FPS, D0, SHOTS, ShotDef, camAt, V3, TROFFEA_DOOR, STAGE, HALL_X, smooth, clamp01 } from "./dstory";
 export { loadKit } from "./world";
 
@@ -220,25 +221,25 @@ const stage = (s: ShotDef, t: number, cam: CamInfo, wagonZ: number): Stage => {
     case "worried": {
       const ex: Expr[] = ["nervous", "pained", "stern", "nervous", "pained", "nervous", "stern"];
       for (let j = 0; j < 7; j++) put(out, cam, who(40 + j, FOLK[(j * 5) % 12]), -6 + j * 2, D0, 4.6 + hh(j, 4) * 0.8,
-        standOpts(t, 40 + j, T(17.28) && j % 2 ? "shock" : ex[j], j % 3 - 1));
+        standOpts(t, 40 + j, T(CUE.scared) && j % 2 ? "shock" : ex[j], j % 3 - 1));
       break;
     }
     case "door": {
-      const dancing = T(21.15), x = TROFFEA_DOOR[0], z = TROFFEA_DOOR[2] + 1.4 + smooth((t - 19.0) / 1.2) * 1.2;
-      put(out, cam, tro, x, D0, z, dancing ? danceOpts(t, 1, smooth((t - 21.1) / 0.6)) : { mode: "stroll", phase: q((t * 1.2) % 1, 8), expr: "neutral", blink: lidAt(t, 1) });
+      const dancing = T(CUE.dance), x = TROFFEA_DOOR[0], z = TROFFEA_DOOR[2] + 1.4 + smooth((t - CUE.frau - 0.6) / 1.2) * 1.2;
+      put(out, cam, tro, x, D0, z, dancing ? danceOpts(t, 1, smooth((t - CUE.dance + 0.05) / 0.6)) : { mode: "stroll", phase: q((t * 1.2) % 1, 8), expr: "neutral", blink: lidAt(t, 1) });
       for (const [nx, nz, i] of [[-12, -19.6, 22], [-4.4, -19.2, 23], [-10.6, -17.4, 24]] as const)
-        put(out, cam, who(i, FOLK[i % 12]), nx, D0, nz, standOpts(t, i, T(21.9) ? (i === 23 ? "shock" : "nervous") : "neutral", nx < x ? 1 : -1));
+        put(out, cam, who(i, FOLK[i % 12]), nx, D0, nz, standOpts(t, i, T(CUE.noMusic) ? (i === 23 ? "shock" : "nervous") : "neutral", nx < x ? 1 : -1));
       break;
     }
     case "collapse": {
-      const down = T(26.19) && !T(27.47);
-      put(out, cam, tro, -8, D0, -21.5, down ? { mode: "fall", expr: "dazed", blink: 0 } : danceOpts(t, 1, T(27.47) ? smooth((t - 27.4) / 0.5) : 1, T(27.47) ? "pained" : "dazed"));
-      if (down) out.fx.push({ key: `burst${q(clamp01((t - 26.19) / 0.4), 30)}`, cw: 500, ch: 500, draw: (p) => fxBurst(p, q(clamp01((t - 26.19) / 0.4), 30)), x: -8, y: D0 + 0.4, z: -21.3, w: 1.2, h: 1.2 });
+      const down = T(CUE.collapses) && !T(CUE.gets);
+      put(out, cam, tro, -8, D0, -21.5, down ? { mode: "fall", expr: "dazed", blink: 0 } : danceOpts(t, 1, T(CUE.gets) ? smooth((t - CUE.gets + 0.07) / 0.5) : 1, T(CUE.gets) ? "pained" : "dazed"));
+      if (down) out.fx.push({ key: `burst${q(clamp01((t - CUE.collapses) / 0.4), 30)}`, cw: 500, ch: 500, draw: (p) => fxBurst(p, q(clamp01((t - CUE.collapses) / 0.4), 30)), x: -8, y: D0 + 0.4, z: -21.3, w: 1.2, h: 1.2 });
       break;
     }
     case "fill": {
       put(out, cam, tro, -4, D0, -18, danceOpts(t, 1));
-      const n = Math.round(8 + 26 * smooth((t - 29.7) / 3.2));
+      const n = Math.round(8 + 26 * smooth((t - CUE.thirty) / (CUE.council - CUE.thirty - 0.4)));
       crowd(out, cam, t, n, -14, 6, -24, -6, 140);
       break;
     }
@@ -246,24 +247,24 @@ const stage = (s: ShotDef, t: number, cam: CamInfo, wagonZ: number): Stage => {
       const cu = s.scene !== "council";
       [[-23, 1, "stern"], [-23.6, -1.2, "nervous"], [-22.8, 3.0, "stern"]].forEach(([x, z, e], j) =>
         put(out, cam, who(200 + j, { ...COUNCIL, skin: SK[(j + 1) % 4], moustache: j === 1 ? "#5a3b2a" : undefined }), x as number, D0, z as number,
-          standOpts(t, 200 + j, s.scene === "councilCU" ? (T(40.9) && j === 0 ? "shock" : "nervous") : (e as Expr), 1)));
+          standOpts(t, 200 + j, s.scene === "councilCU" ? (T(CUE.unluckily) && j === 0 ? "shock" : "nervous") : (e as Expr), 1)));
       [[-19.5, 0.5], [-19.0, -1.4]].forEach(([x, z], j) =>
         put(out, cam, who(210 + j, { ...DOCTOR, skin: SK[(j + 2) % 4] }), x, D0, z,
-          standOpts(t, 210 + j, s.scene === "doctorCU" ? (T(39.48) ? "grin" : "smile") : cu ? "smile" : "stern", -1)));
-      if (s.scene === "councilCU" && T(42.57)) crowd(out, cam, t, 6, -18, -10, -6, 6, 230, 1);
+          standOpts(t, 210 + j, s.scene === "doctorCU" ? (T(CUE.overheated) ? "grin" : "smile") : cu ? "smile" : "stern", -1)));
+      if (s.scene === "councilCU" && T(CUE.moreDancing)) crowd(out, cam, t, 6, -18, -10, -6, 6, 230, 1);
       break;
     }
     case "stage":
       band(out, cam, t, true);
-      crowd(out, cam, t, Math.round(30 + 30 * smooth((t - 44) / 6)), -6, 22, -8, 8, 160, 1);
+      crowd(out, cam, t, Math.round(30 + 30 * smooth((t - CUE.stage - 0.7) / ((CUE.grew - CUE.stage) * 0.8))), -6, 22, -8, 8, 160, 1);
       break;
     case "above":
       crowd(out, cam, t, 80, -20, 20, -22, 14, 100, 1);
       break;
     case "yawn":
       for (let j = 0; j < 5; j++) {
-        const t0 = 58.35 + j * 1.1, yawning = t >= t0 - 2 / FPS && t < t0 + 1.0;
-        put(out, cam, who(60 + j, FOLK[(j * 7 + 1) % 12]), -2.4 + j * 1.2, D0, -2 - (j % 2) * 0.35, standOpts(t, 60 + j, yawning ? "yawn" : t > t0 + 1.0 ? "dazed" : "neutral", 0), 1, true);
+        const t0 = CUE.yawn + j * 0.95, yawning = t >= t0 - 2 / FPS && t < t0 + 0.9;
+        put(out, cam, who(60 + j, FOLK[(j * 7 + 1) % 12]), -2.4 + j * 1.2, D0, -2 - (j % 2) * 0.35, standOpts(t, 60 + j, yawning ? "yawn" : t > t0 + 0.9 ? "dazed" : "neutral", 0), 1, true);
       }
       break;
     case "vitus":
@@ -273,24 +274,24 @@ const stage = (s: ShotDef, t: number, cam: CamInfo, wagonZ: number): Stage => {
     case "ban":
       [[-23, 1, "stern"], [-23.6, -1.2, "stern"], [-22.8, 3.0, "stern"]].forEach(([x, z, e], j) =>
         put(out, cam, who(200 + j, { ...COUNCIL, skin: SK[(j + 1) % 4] }), x as number, D0, z as number, standOpts(t, 200 + j, e as Expr, 1)));
-      crowd(out, cam, t, Math.round(14 * (1 - smooth((t - 75.9) / 0.8))), -16, -8, -8, 8, 240, 0.7);
-      if (T(75.9)) for (let j = 0; j < 6; j++) put(out, cam, who(240 + j, FOLK[(j + 3) % 12]), -16 + hh(240 + j, 1) * 8, D0, -8 + hh(240 + j, 2) * 16, standOpts(t, 240 + j, "dazed"));
+      crowd(out, cam, t, Math.round(14 * (1 - smooth((t - CUE.banned) / 0.8))), -16, -8, -8, 8, 240, 0.7);
+      if (T(CUE.banned)) for (let j = 0; j < 6; j++) put(out, cam, who(240 + j, FOLK[(j + 3) % 12]), -16 + hh(240 + j, 1) * 8, D0, -8 + hh(240 + j, 2) * 16, standOpts(t, 240 + j, "dazed"));
       break;
     case "wedding": {
       const sway = (j: number): FrontOpts => ({ mode: "stroll", phase: q((t * 0.8 + j * 0.5) % 1, 8), tilt: q(4 * Math.sin(TAU * t * 0.5 + j), 1), expr: "smile_closed", blink: lidAt(t, 270 + j) });
-      put(out, cam, who(270, { ...woman(2), dress: "#f4efe2", jacket: "#f4efe2" }), 5.4, D0, 8, sway(0));
-      put(out, cam, who(271, { ...man(4), jacket: "#2f5f6a" }), 6.4, D0, 8.1, sway(1));
-      put(out, cam, who(272, MUSIC[2]), 8.2, D0, 7.2, { mode: "stand", wave: q(Math.sin(TAU * t * 2.2), 4), expr: "smile", blink: lidAt(t, 272) });
-      notes(out, t, 8.2, D0, 7.2, 5);
+      put(out, cam, who(270, { ...woman(2), dress: "#f4efe2", jacket: "#f4efe2" }), 5.0, D0, 8, sway(0));
+      put(out, cam, who(271, { ...man(4), jacket: "#2f5f6a" }), 6.0, D0, 8.1, sway(1));
+      put(out, cam, who(272, MUSIC[2]), 7.35, D0, 7.4, { mode: "stand", wave: q(Math.sin(TAU * t * 2.2), 4), expr: "smile", blink: lidAt(t, 272) });
+      notes(out, t, 7.35, D0, 7.4, 5);
       break;
     }
     case "wagon":
       for (let j = 0; j < 4; j++) put(out, cam, who(280 + j, FOLK[(j * 3 + 2) % 12]), (j % 2 ? 0.45 : -0.45), D0 + 0.98, wagonZ + (j < 2 ? -0.7 : 0.6), { mode: "sit", expr: j % 2 ? "dazed" : "pained", blink: lidAt(t, 280 + j) }, 1, false);
       put(out, cam, who(290, man(2)), -0.7, D0, wagonZ + 3.6, { mode: "stroll", phase: q((t * 1.0) % 1, 8), expr: "neutral", blink: lidAt(t, 290) });
-      crowd(out, cam, t, Math.round(10 * (1 - smooth((t - 81.5) / 1.6))), -10, 10, -10, 2, 250, 0.5);
+      crowd(out, cam, t, Math.round(10 * (1 - smooth((t - CUE.faded + 1.4) / 1.4))), -10, 10, -10, 2, 250, 0.5);
       break;
     case "band":
-      band(out, cam, t, t < 87.4, t >= 89.9 ? "nervous" : t >= 87.4 ? "stern" : "grin");
+      band(out, cam, t, t < CUE.butWe, t >= CUE.band - 0.35 ? "nervous" : t >= CUE.butWe ? "stern" : "grin");
       break;
   }
   return out;
@@ -401,7 +402,7 @@ export class World {
       (m.material as THREE.MeshBasicMaterial).map = this.cloudMaps[s.light][i % 4];
     }
     // wagon: parked by the well, rolls out of town in shot 17
-    const wz = s.scene === "wagon" ? 14 + 22 * smooth((t - 78.3) / 5.3) : 14;
+    const wz = s.scene === "wagon" ? 14 + 22 * smooth((t - CUE.worst) / (CUE.twist - CUE.worst)) : 14;
     this.wagon.visible = s.scene === "wagon";
     this.wagon.position.set(0, D0, wz);
     // cast + effects
